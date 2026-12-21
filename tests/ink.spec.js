@@ -222,3 +222,54 @@ test('offline reload and local editing with Web Share file handoff', async ({ pa
   await expect(page.locator('#purpose')).toHaveValue('')
   await expect(page.locator('#preview')).toBeHidden()
 })
+
+test('density changes both preview and export without changing type size', async ({ page }) => {
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, 'canShare', { value: () => true })
+    Object.defineProperty(navigator, 'share', {
+      value: async ({ files }) => {
+        const image = await createImageBitmap(files[0])
+        const c = document.createElement('canvas')
+        c.width = image.width
+        c.height = image.height
+        c.getContext('2d').drawImage(image, 0, 0)
+        image.close()
+        window.exportCoverage = window.coverage(c)
+      },
+    })
+    window.coverage = (canvas) => {
+      const pixels = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data
+      let red = 0
+      for (let i = 0; i < pixels.length; i += 4) if (pixels[i] > pixels[i + 2] + 40) red++
+      return red
+    }
+  })
+  await photo(page)
+  await page.getByText('办理宽带', { exact: true }).click()
+  await page.getByLabel('红色', { exact: true }).click()
+  await page.locator('#opacity').fill('60')
+  const density = page.locator('#density')
+  await expect(density).toHaveValue('3')
+  let last = 0
+  for (const level of ['1', '2', '3', '4', '5']) {
+    await density.fill(level)
+    const coverage = await page.locator('#preview').evaluate((c) => window.coverage(c))
+    expect(coverage).toBeGreaterThan(last)
+    last = coverage
+    if (level === '1' || level === '5') {
+      await page.evaluate(() => (window.exportCoverage = 0))
+      await page.locator('#save').click()
+      await expect.poll(() => page.evaluate(() => window.exportCoverage)).toBeGreaterThan(0)
+      const exported = await page.evaluate(() => window.exportCoverage)
+      expect(Math.abs(exported / coverage - 1)).toBeLessThan(0.12)
+    }
+  }
+  await expect(page.locator('#size')).toHaveValue('100')
+  await expect(page.locator('#opacity')).toHaveValue('60')
+  await page.reload()
+  await expect(density).toHaveValue('5')
+  await expect(density).toHaveAttribute('aria-valuetext', '密集')
+  await page.locator('#reset').click()
+  await expect(density).toHaveValue('3')
+  await expect(page.locator('output[for=density]')).toHaveText('标准')
+})

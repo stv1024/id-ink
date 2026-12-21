@@ -1,4 +1,4 @@
-const version = 'id-ink-v3'
+const version = 'id-ink-v5'
 const shell = [
   '/',
   '/app.js',

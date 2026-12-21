@@ -23,7 +23,7 @@ export async function raster(blob, maxEdge = 4096) {
   }
 }
 
-export function stamp(canvas, { text, date, color, opacity, size }) {
+export function stamp(canvas, { text, date, color, opacity, size, density = 3 }) {
   const { width: w, height: h } = canvas
   const ctx = canvas.getContext('2d')
   const short = Math.min(w, h)
@@ -44,10 +44,12 @@ export function stamp(canvas, { text, date, color, opacity, size }) {
   }
   const lineHeight = font * 1.24
   const block = lines.length * lineHeight + (date ? font : 0)
+  // Scale only the gaps so adjacent text blocks stay separate at every font size.
+  const gapScale = [2.8, 1.75, 1, 0.55, 0.2][density - 1] ?? 1
   const dx =
     Math.max(...lines.map((s) => ctx.measureText(s).width), date ? font * 4.8 : font * 3) +
-    font * 1.9
-  const dy = block + font * 1.65
+    font * 1.9 * gapScale
+  const dy = block + font * 1.65 * gapScale
   const radius = Math.hypot(w, h) / 2
   for (let row = -Math.ceil(radius / dy); row <= Math.ceil(radius / dy); row++) {
     for (let x = -(Math.ceil(radius / dx) + (row % 2 ? 0.5 : 0)) * dx; x <= radius + dx; x += dx) {

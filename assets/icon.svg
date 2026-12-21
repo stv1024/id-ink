@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2=".36" y2="1">
+      <stop stop-color="#4778ff"/>
+      <stop offset="1" stop-color="#2240d9"/>
+    </linearGradient>
+    <clipPath id="card">
+      <rect x="37" y="67" width="182" height="122" rx="20"/>
+    </clipPath>
+  </defs>
+  <rect width="256" height="256" fill="url(#blue)"/>
+  <g transform="rotate(-9 128 128)">
+    <rect x="37" y="67" width="182" height="122" rx="20" fill="white"/>
+    <circle cx="84" cy="111" r="17.5" fill="#274ed8"/>
+    <path d="M55 149q0-15 29-15t29 15v4q0 7-7 7H62q-7 0-7-7Z" fill="#274ed8"/>
+    <g clip-path="url(#card)">
+      <g transform="translate(164 130) rotate(-21)">
+        <path d="M-250-30H200V30H-250Z" fill="#36d4d0" opacity=".65"/>
+        <path fill="#12378f" d="M-41-17h8v34h-8zM-27-17h8l12 19v-19h8v34h-8L-19-2v19h-8zM7-17h8v14l12-14h10L23-1l15 18H27L16 3l-1 1v13H7z"/>
+      </g>
+    </g>
+  </g>
+</svg>

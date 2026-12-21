@@ -6,6 +6,12 @@
     <meta name="theme-color" content="#f5f7fb" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="robots" content="noindex,nofollow" />
+    <meta name="description" content="为证件照片批量添加用途水印。照片在本机处理，支持离线使用。" />
+    <meta property="og:title" content="ID Ink · 证件水印" />
+    <meta property="og:description" content="选择照片，填写用途，保存或分享。照片不上传，断网也能用。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://idink.stv1024.asia/cover.png" />
+    <meta property="og:image:alt" content="ID Ink 为示例证件添加用途水印" />
     <title>ID Ink · 证件水印</title>
     <link rel="manifest" href="/app.webmanifest" />
     <link rel="icon" href="/icon-192.png" />
@@ -110,6 +116,11 @@
               for="opacity"
               >30%</output
             >
+          </div>
+          <div class="line range">
+            <label for="density">水印密度</label>
+            <input type="range" id="density" min="1" max="5" step="1" value="3" />
+            <output for="density">标准</output>
           </div>
           <div class="line range">
             <label for="size">字号</label

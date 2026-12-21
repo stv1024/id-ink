@@ -500,7 +500,7 @@ body.obscured dialog {
     display: none;
   }
   .stage.loaded {
-    min-height: clamp(223px, 30svh, 320px);
+    min-height: clamp(215px, 28svh, 320px);
   }
   #strip {
     margin-top: 7px;
@@ -539,7 +539,7 @@ body.obscured dialog {
     margin: 10px 4px 12px;
   }
   body:has(.loaded) .range {
-    margin-top: 5px;
+    margin-top: 3px;
   }
   .export {
     position: sticky;

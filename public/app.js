@@ -30,7 +30,8 @@ const palette = [
   ['蓝色', '#2563eb'],
   ['绿色', '#15803d'],
 ]
-const defaults = { color: palette[0][1], opacity: 30, size: 100, dated: true }
+const defaults = { color: palette[0][1], opacity: 30, size: 100, density: 3, dated: true }
+const densityLabels = ['稀疏', '较疏', '标准', '较密', '密集']
 const swatches = palette.map(([name, hex]) => {
   const button = document.createElement('button')
   button.setAttribute('aria-label', name)
@@ -48,6 +49,7 @@ function apply(style) {
   $('custom').value = style.color
   $('opacity').value = style.opacity
   $('size').value = style.size
+  $('density').value = style.density
   $('date').checked = style.dated
 }
 
@@ -67,6 +69,7 @@ function update(remember = false) {
     color: $('custom').value,
     opacity: Number($('opacity').value),
     size: Number($('size').value),
+    density: Number($('density').value),
     dated: $('date').checked,
   }
   if (remember) {
@@ -82,6 +85,9 @@ function update(remember = false) {
     date: style.dated ? date : '',
     text: fullText ? purpose : '仅供' + (purpose || '指定用途') + '使用，他用无效',
   }
+  const densityLabel = densityLabels[style.density - 1]
+  $('density').setAttribute('aria-valuetext', densityLabel)
+  document.querySelector('output[for=density]').value = densityLabel
   for (const key of ['opacity', 'size']) {
     document.querySelector('output[for=' + key + ']').value = style[key] + '%'
   }
@@ -127,7 +133,7 @@ function queueExport(id, settings) {
     })
 }
 
-for (const key of ['custom', 'opacity', 'size', 'date']) $(key).oninput = () => update(true)
+for (const key of ['custom', 'opacity', 'density', 'size', 'date']) $(key).oninput = () => update(true)
 $('reset').onclick = () => {
   apply(defaults)
   update(true)

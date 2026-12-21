@@ -1,10 +1,12 @@
 {
   "name": "id-ink",
-  "version": "0.1.0",
+  "version": "0.2.0",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "node server.mjs",
+    "icons": "node assets/render-icons.mjs",
     "test": "playwright test"
   },
   "devDependencies": {
