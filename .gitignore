@@ -1,0 +1,16 @@
+node_modules/
+.wrangler/
+*.local.*
+.env*
+test-results/
+playwright-report/
+.DS_Store
+Thumbs.db
+*.log
+*.heic
+*.jpeg
+*.jpg
+*.webp
+*.pdf
+*.png
+!public/icon-*.png
